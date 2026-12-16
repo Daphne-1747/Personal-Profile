@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daphne Yang · Music retail analytics</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#122c2c;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px}nav,header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}nav{border-bottom:1px solid #bac8be;padding-bottom:16px}header{margin:44px 0 28px;align-items:end}
+h1,h2,p{margin:0}h1,h2,.num{font-family:Georgia,"Songti SC",serif;font-weight:400;line-height:1.13;letter-spacing:-.025em}h1{font-size:clamp(38px,6vw,74px);max-width:650px}h2{font-size:clamp(25px,3vw,36px);margin-bottom:14px}
+small,.tag{font-size:12px;letter-spacing:.13em;font-weight:600;text-transform:uppercase}.tag{display:block;color:#3c735c;margin-bottom:14px}
+button{font:inherit;font-size:14px;border:1px solid #a3b6a8;border-radius:30px;cursor:pointer;padding:8px 17px;color:inherit;background:transparent}button:hover,button:focus-visible{outline:2px solid #cd9659;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-bottom:18px}section{border-radius:20px;padding:30px;background:white;border:1px solid #e4e5db;min-width:0}section p{font-size:15px;color:#485e58}
+.lead{background:#122c2c;color:#fff8e7}.lead p,.lead .tag{color:#b9daca}.lead button{border-color:#5c8373}.lead button[aria-pressed=true]{color:#122c2c;background:#ffc788;border-color:#ffc788}
+.controls{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.num{font-size:67px;color:#ffc788}.highlight{margin-top:22px}
+#dots{display:flex;gap:6px;margin:17px 0 12px}#dots i{height:39px;flex:1;background:#395650;border-radius:3px}#dots i.active{background:#ffc788}
+.entry{display:flex;justify-content:space-between;gap:16px;padding:10px 0 6px;font-size:15px;align-items:baseline}
+.track{height:8px;background:#f0eee6;border-radius:6px;overflow:hidden;margin-bottom:5px}.track div{height:100%;background:#27725f;border-radius:6px}
+.foot{margin:18px 0 0;font-size:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:15px;margin:10px 0}
+td,th{padding:13px 11px;border-bottom:1px solid #d8e3da;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#44665c}tbody tr:first-child{background:#e0f1e9}
+footer{font-size:13px;margin:22px 0 12px;color:#50645a}#src{font-size:13px;max-width:740px}#meta{font-size:14px;max-width:275px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:14px}section{padding:20px}header{margin-top:28px}button{padding:7px 12px}#meta{max-width:100%}.entry{font-size:14px}.num{font-size:56px}}
+</style></head><body>
+<main><nav><b>Daphne Yang　 /　 Analytics</b><a href="https://github.com/Daphne-1747/Personal-Profile/tree/main/music-sales">SQL + Python ↗</a><button id="lang">中文</button></nav>
+<header><div><span class="tag">01　 /　 Music retail　 ·　 2008–2012</span><h1 id="headline"></h1></div><p id="meta"></p></header>
+<div class="grid">
+<section class="lead"><span class="tag" id="test"></span><h2 id="gap"></h2><p id="why"></p>
+<div class="controls"><button id="d90"></button><button id="d168"></button><button id="d270"></button></div>
+<div aria-live="polite" class="highlight"><span class="num" id="n"></span> <span id="of"></span><div id="dots" aria-hidden="true"></div><p id="share"></p></div></section>
+<section><span class="tag" id="seg"></span><h2 id="subtitle"></h2><p id="rank"></p><div id="groups"></div><p class="foot" id="limit"></p></section>
+</div>
+<section><span class="tag" id="basket"></span><h2 id="pairing"></h2><p id="buy"></p>
+<div class="scroll"><table><thead id="columns"></thead><tbody id="pairs"></tbody></table></div>
+<p id="interpretation" class="foot"></p></section>
+<footer><p id="src"></p><a href="https://github.com/Daphne-1747/BSSQ">SPY risk research ↗</a></footer></main>
+<script>
+const data={"summary":{"lines":2143,"customers":59,"orders":412,"cents":663416,"mixed":164,"rock":216,"first_day":"2008-01-01","last_day":"2012-12-22"},"segments":[{"days_limit":90,"high":1,"overdue":0,"customers":7,"orders":49,"cents":91963},{"days_limit":90,"high":1,"overdue":1,"customers":8,"orders":56,"cents":108337},{"days_limit":90,"high":0,"overdue":0,"customers":12,"orders":84,"cents":128808},{"days_limit":90,"high":0,"overdue":1,"customers":32,"orders":223,"cents":334308},{"days_limit":168,"high":1,"overdue":0,"customers":10,"orders":70,"cents":134896},{"days_limit":168,"high":1,"overdue":1,"customers":5,"orders":35,"cents":65404},{"days_limit":168,"high":0,"overdue":0,"customers":20,"orders":140,"cents":214758},{"days_limit":168,"high":0,"overdue":1,"customers":24,"orders":167,"cents":248358},{"days_limit":270,"high":1,"overdue":0,"customers":13,"orders":91,"cents":174633},{"days_limit":270,"high":1,"overdue":1,"customers":2,"orders":14,"cents":25667},{"days_limit":270,"high":0,"overdue":0,"customers":27,"orders":189,"cents":294892},{"days_limit":270,"high":0,"overdue":1,"customers":17,"orders":118,"cents":168224}],"pairs":[{"genre":"Alternative & Punk","all_n":93,"joint_n":54,"confidence":0.25,"lift":1.10752688172043},{"genre":"Latin","all_n":114,"joint_n":50,"confidence":0.23148148148148148,"lift":0.836582196231319},{"genre":"Metal","all_n":96,"joint_n":46,"confidence":0.21296296296296297,"lift":0.9139660493827161}]};
+const $=key=>document.getElementById(key);
+let zh=false, days=168;
+const t=(en,cn)=>zh?cn:en;
+function render(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  const put=(key,en,cn)=>$(key).textContent=t(en,cn);
+  put('lang','中文','English');
+  put('headline','Who gets a follow-up?','哪些客户值得优先回访？');
+  put('meta','2,143 line items · 412 orders · 59 customers. One decision for a small retention team.','2,143 条销售明细，412 笔订单，59 名客户。回访资源有限，如何挑选候选人？');
+  put('test','01  /  Recency rule','01  /  回访门槛');
+  put('gap','Try a different purchase gap','试着调整未购买天数');
+  put('why','58 of 59 customers placed seven orders each. With so little variation, purchase frequency tells us very little.','59 人中有 58 人恰好下单 7 次。频次几乎相同，因此用消费金额与购买间隔区分客户。');
+  for (let k of [90,168,270]){
+    const b=$('d'+k);
+    b.textContent='> '+k+t(' days',' 天');
+    b.setAttribute('aria-pressed',String(k===days));
+    b.onclick=()=>{days=k;render()};
+  }
+  const group=data.segments.filter(s=>s.days_limit===days);
+  const target=group.find(s=>s.high&&s.overdue);
+  const n=target.customers, pct=(100*target.cents/data.summary.cents).toFixed(1);
+  $('n').textContent=n;
+  put('of','of 15 high spenders qualify','／ 15 名高消费客户符合条件');
+  $('dots').innerHTML=Array.from({length:15},(_,i)=>'<i class="'+(i<n?'active':'')+'"></i>').join('');
+  put('share','They account for '+pct+'% of past sales. Check individual purchase intervals before contacting them.','这组客户贡献了历史销售额的 '+pct+'%。回访前应核查每个人以往的购买周期。');
+  put('seg','02  /  Customer mix','02  /  客群构成');
+  put('subtitle','How the list changes','门槛对分组的影响');
+  put('rank','High spend starts at the 75th percentile. The median gap is 168 days. Bars show each group’s share of customers.','累计消费额按第 75 百分位划分，购买间隔中位数为 168 天。条形长度表示各组人数占比。');
+  const labels=t(['Recent · high spend','Review · high spend','Recent · other','Review · other'],['近期高消费','高消费待回访','近期活跃','常规回访']);
+  $('groups').innerHTML=group.map((s,i)=>'<div class="entry"><span>'+labels[i]+'</span><b>'+s.customers+t(' people',' 人')+'</b></div><div class="track"><div style="width:'+100*s.customers/59+'%;background:'+(i===1?'#bd6c33':'#27725f')+'"></div></div>').join('');
+  put('limit','The gap is measured on 22 Dec 2012. A long gap alone cannot establish churn.','截至 2012 年 12 月 22 日。仅凭购买间隔无法判断客户是否流失。');
+  put('basket','03  /  Basket analysis','03  /  购物篮分析');
+  put('pairing','What goes with Rock?','摇滚乐适合搭配哪些品类？');
+  put('buy','164 orders included multiple genres. Compare the three most frequent pairings with Rock against their base rates.','164 笔订单包含多个品类。将与摇滚乐共购最多的三个品类和它们在全部订单中的出现比例进行比较。');
+  $('columns').innerHTML='<tr>'+t(['Genre','Orders together','In Rock orders','All orders','Lift'],['共购品类','共购订单数','摇滚订单中占比','全部订单中占比','提升度']).map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+  $('pairs').innerHTML=data.pairs.map(p=>'<tr><td>'+p.genre.replaceAll('&','&amp;')+'</td><td>'+p.joint_n+'</td><td>'+(100*p.confidence).toFixed(1)+'%</td><td>'+(100*p.all_n/data.summary.orders).toFixed(1)+'%</td><td><b>'+p.lift.toFixed(2)+'</b></td></tr>').join('');
+  put('interpretation','Test Alternative & Punk with Rock. A lift of 1.11 describes association. To estimate incremental revenue, randomly assign customers to paired or usual recommendations and compare revenue per customer and opt-outs.','优先测试摇滚乐与另类及朋克的组合推荐。1.11 是共购提升度。要评估增量收入，可随机分组比较组合推荐与常规推荐下的人均销售额，并监测退订率。');
+  put('src','Individual Python coursework, 2024. AI-assisted SQL and dashboard extension, 2026. Aggregate course data only.','2024 年个人 Python 课程项目。2026 年借助 AI 扩展 SQL 分析与看板。页面仅使用课程汇总数据。');
+}
+$('lang').onclick=()=>{zh=!zh;render()};
+render();
+</script></body></html>

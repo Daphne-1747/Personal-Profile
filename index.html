@@ -18,6 +18,16 @@ button{font:inherit;font-size:14px;border:1px solid #a3b6a8;border-radius:30px;c
 td,th{padding:13px 11px;border-bottom:1px solid #d8e3da;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#44665c}tbody tr:first-child{background:#e0f1e9}
 footer{font-size:13px;margin:22px 0 12px;color:#50645a}#src{font-size:13px;max-width:740px}#meta{font-size:14px;max-width:275px}
 @media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:14px}section{padding:20px}header{margin-top:28px}button{padding:7px 12px}#meta{max-width:100%}.entry{font-size:14px}.num{font-size:56px}}
+
+#period,#mode{border:1px solid #9bb7a7;background:white;border-radius:20px;padding:6px 10px;font:inherit;font-size:14px;color:#122c2c}
+#months{height:215px;display:flex;align-items:flex-end;gap:5px;margin:14px 0 8px}
+#months button{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:end;flex:1;height:100%;min-width:0;background:none;border:0;font-size:12px;border-radius:1px}
+#months button i{display:block;background:#84bba5;width:90%;border-radius:4px 4px 0 0;margin-bottom:5px}
+#months button[aria-pressed=true] i{background:#155846}
+#genres{max-height:237px;overflow-y:auto;padding-right:10px;scrollbar-width:thin}
+#genres .entry{font-size:14px;padding-top:4px}
+#months button:hover i{background:#b15e29}#trend h2,#category h2{margin:0}
+#sales{margin-top:18px}#info{min-height:3.2em}#periodnote{margin-top:14px}
 </style></head><body>
 <main><nav><b>Daphne Yang　 /　 Analytics</b><a href="https://github.com/Daphne-1747/Personal-Profile/tree/main/music-sales">SQL + Python ↗</a><button id="lang">中文</button></nav>
 <header><div><span class="tag">01　 /　 Music retail　 ·　 2008–2012</span><h1 id="headline"></h1></div><p id="meta"></p></header>
@@ -30,13 +40,43 @@ footer{font-size:13px;margin:22px 0 12px;color:#50645a}#src{font-size:13px;max-w
 <section><span class="tag" id="basket"></span><h2 id="pairing"></h2><p id="buy"></p>
 <div class="scroll"><table><thead id="columns"></thead><tbody id="pairs"></tbody></table></div>
 <p id="interpretation" class="foot"></p></section>
+<div class="grid" id="sales">
+<section id="trend"><span class="tag" id="tt"></span><div class="row"><h2 id="th"></h2><select id="period" aria-label="Year / 年份"><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option selected>2012</option></select></div>
+<p id="periodnote"></p><div id="months"></div><p id="info" aria-live="polite"></p></section>
+<section id="category"><span class="tag" id="gt"></span><div class="row"><h2 id="gh"></h2><button id="mode"></button></div><p class="foot" id="explain"></p><div id="genres" tabindex="0"></div></section></div>
 <footer><p id="src"></p><a href="https://github.com/Daphne-1747/BSSQ">SPY risk research ↗</a></footer></main>
 <script>
-const data={"summary":{"lines":2143,"customers":59,"orders":412,"cents":663416,"mixed":164,"rock":216,"first_day":"2008-01-01","last_day":"2012-12-22"},"segments":[{"days_limit":90,"high":1,"overdue":0,"customers":7,"orders":49,"cents":91963},{"days_limit":90,"high":1,"overdue":1,"customers":8,"orders":56,"cents":108337},{"days_limit":90,"high":0,"overdue":0,"customers":12,"orders":84,"cents":128808},{"days_limit":90,"high":0,"overdue":1,"customers":32,"orders":223,"cents":334308},{"days_limit":168,"high":1,"overdue":0,"customers":10,"orders":70,"cents":134896},{"days_limit":168,"high":1,"overdue":1,"customers":5,"orders":35,"cents":65404},{"days_limit":168,"high":0,"overdue":0,"customers":20,"orders":140,"cents":214758},{"days_limit":168,"high":0,"overdue":1,"customers":24,"orders":167,"cents":248358},{"days_limit":270,"high":1,"overdue":0,"customers":13,"orders":91,"cents":174633},{"days_limit":270,"high":1,"overdue":1,"customers":2,"orders":14,"cents":25667},{"days_limit":270,"high":0,"overdue":0,"customers":27,"orders":189,"cents":294892},{"days_limit":270,"high":0,"overdue":1,"customers":17,"orders":118,"cents":168224}],"pairs":[{"genre":"Alternative & Punk","all_n":93,"joint_n":54,"confidence":0.25,"lift":1.10752688172043},{"genre":"Latin","all_n":114,"joint_n":50,"confidence":0.23148148148148148,"lift":0.836582196231319},{"genre":"Metal","all_n":96,"joint_n":46,"confidence":0.21296296296296297,"lift":0.9139660493827161}]};
+const data={"summary":{"lines":2143,"customers":59,"orders":412,"cents":663416,"mixed":164,"rock":216,"first_day":"2008-01-01","last_day":"2012-12-22"},"frequency":[{"frequency":6,"customers":1},{"frequency":7,"customers":58}],"segments":[{"days_limit":90,"high":1,"overdue":0,"customers":7,"orders":49,"cents":91963},{"days_limit":90,"high":1,"overdue":1,"customers":8,"orders":56,"cents":108337},{"days_limit":90,"high":0,"overdue":0,"customers":12,"orders":84,"cents":128808},{"days_limit":90,"high":0,"overdue":1,"customers":32,"orders":223,"cents":334308},{"days_limit":168,"high":1,"overdue":0,"customers":10,"orders":70,"cents":134896},{"days_limit":168,"high":1,"overdue":1,"customers":5,"orders":35,"cents":65404},{"days_limit":168,"high":0,"overdue":0,"customers":20,"orders":140,"cents":214758},{"days_limit":168,"high":0,"overdue":1,"customers":24,"orders":167,"cents":248358},{"days_limit":270,"high":1,"overdue":0,"customers":13,"orders":91,"cents":174633},{"days_limit":270,"high":1,"overdue":1,"customers":2,"orders":14,"cents":25667},{"days_limit":270,"high":0,"overdue":0,"customers":27,"orders":189,"cents":294892},{"days_limit":270,"high":0,"overdue":1,"customers":17,"orders":118,"cents":168224}],"pairs":[{"genre":"Alternative & Punk","all_n":93,"joint_n":54,"confidence":0.25,"lift":1.10752688172043},{"genre":"Latin","all_n":114,"joint_n":50,"confidence":0.23148148148148148,"lift":0.836582196231319},{"genre":"Metal","all_n":96,"joint_n":46,"confidence":0.21296296296296297,"lift":0.9139660493827161}],"genres":[{"genre":"Rock","cents":233838},{"genre":"Latin","cents":108900},{"genre":"Metal","cents":74745},{"genre":"Alternative & Punk","cents":69993},{"genre":"TV Shows","cents":23681},{"genre":"Jazz","cents":20592},{"genre":"Blues","cents":17127},{"genre":"Drama","cents":17114},{"genre":"Sci Fi & Fantasy","cents":12338},{"genre":"R&B/Soul","cents":11682},{"genre":"Classical","cents":11385},{"genre":"Pop","cents":9405},{"genre":"Reggae","cents":9009},{"genre":"Comedy","cents":6169},{"genre":"Hip Hop/Rap","cents":5841},{"genre":"Soundtrack","cents":4950},{"genre":"Alternative","cents":4455},{"genre":"Bossa Nova","cents":4158},{"genre":"World","cents":3762},{"genre":"Electronica/Dance","cents":3663},{"genre":"Science Fiction","cents":3184},{"genre":"Heavy Metal","cents":3168},{"genre":"Easy Listening","cents":2475},{"genre":"Rock And Roll","cents":1782}],"months":[{"month":"2008-01","cents":11286},{"month":"2008-02","cents":11484},{"month":"2008-03","cents":10989},{"month":"2008-04","cents":9306},{"month":"2008-05","cents":10692},{"month":"2008-06","cents":12771},{"month":"2008-07","cents":11583},{"month":"2008-08","cents":11682},{"month":"2008-09","cents":11979},{"month":"2008-10","cents":10692},{"month":"2008-11","cents":10692},{"month":"2008-12","cents":12474},{"month":"2009-01","cents":16577},{"month":"2009-02","cents":14586},{"month":"2009-03","cents":14078},{"month":"2009-04","cents":10890},{"month":"2009-05","cents":11286},{"month":"2009-06","cents":10197},{"month":"2009-07","cents":11385},{"month":"2009-08","cents":11880},{"month":"2009-09","cents":10791},{"month":"2009-10","cents":10494},{"month":"2009-11","cents":9999},{"month":"2009-12","cents":9108},{"month":"2010-01","cents":10989},{"month":"2010-02","cents":11979},{"month":"2010-03","cents":10989},{"month":"2010-04","cents":12013},{"month":"2010-05","cents":13577},{"month":"2010-06","cents":14394},{"month":"2010-07","cents":9801},{"month":"2010-08","cents":11484},{"month":"2010-09","cents":8811},{"month":"2010-10","cents":6831},{"month":"2010-11","cents":4851},{"month":"2010-12","cents":9207},{"month":"2011-01","cents":7227},{"month":"2011-02","cents":9900},{"month":"2011-03","cents":9009},{"month":"2011-04","cents":12078},{"month":"2011-05","cents":12177},{"month":"2011-06","cents":9207},{"month":"2011-07","cents":9507},{"month":"2011-08","cents":11801},{"month":"2011-09","cents":14115},{"month":"2011-10","cents":12487},{"month":"2011-11","cents":9702},{"month":"2011-12","cents":10098},{"month":"2012-01","cents":10890},{"month":"2012-02","cents":8514},{"month":"2012-03","cents":10296},{"month":"2012-04","cents":9603},{"month":"2012-05","cents":9999},{"month":"2012-06","cents":10791},{"month":"2012-07","cents":11979},{"month":"2012-08","cents":11682},{"month":"2012-09","cents":11385},{"month":"2012-10","cents":12177},{"month":"2012-11","cents":14786},{"month":"2012-12","cents":12179}]};
 const $=key=>document.getElementById(key);
-let zh=false, days=168;
+let zh=false, days=168, percent=true, selected=10;
+function breakdown(){
+ const year=Number($('period').value||2012);
+ const months=data.months.filter(v=>v.month.startsWith(year+'-'));
+ const annual=months.reduce((a,b)=>a+b.cents,0);
+ const money=x=>(x/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ $('tt').textContent=t('04 / Sales','04 / 销售走势');
+ $('th').textContent=t('Monthly sales','月度销售额');
+ $('gt').textContent=t('05 / Mix','05 / 品类结构');
+ $('gh').textContent=t('24 categories','24 个品类');
+ $('periodnote').textContent=year+t(' total · ',' 年合计 · ')+money(annual)+(year===2012?t(' through 22 Dec','，截至 12 月 22 日'):'');
+ $('months').innerHTML=months.map((m,i)=>'<button aria-label="'+m.month+' '+money(m.cents)+'" id="m'+i+'" aria-pressed="'+(selected===i)+'"><i style="height:'+m.cents/190+'%"></i>'+String(i+1).padStart(2,'0')+'</button>').join('');
+ function select(i){
+   selected=i;
+   months.forEach((v,k)=>$('m'+k).setAttribute('aria-pressed',String(i===k)));
+   const m=months[i],prior=data.months[(year-2009)*12+i];
+   $('info').textContent=m.month+' · '+money(m.cents)+(prior?t('  /  YoY ','  /  同比 ')+((m.cents/prior.cents-1)*100).toFixed(1)+'%':t('  /  First year','  /  样本首年'));
+ }
+ months.forEach((v,i)=>$('m'+i).onclick=()=>select(i));
+ select(selected);
+ $('mode').textContent=percent?t('Show sales','看金额'):t('Show share','看占比');
+ $('explain').textContent=t('Full period · Top three account for 62.9% of sales.','全期汇总 · 前三品类贡献 62.9% 的销售额。');
+ $('genres').innerHTML=data.genres.map(g=>'<div class="entry"><span>'+g.genre.replaceAll('&','&amp;')+'</span><b>'+(percent?(100*g.cents/data.summary.cents).toFixed(2)+'%':money(g.cents))+'</b></div><div class="track"><div style="width:'+100*g.cents/data.summary.cents+'%"></div></div>').join('');
+}
+$('period').onchange=breakdown;
+$('mode').onclick=()=>{percent=!percent;breakdown()};
 const t=(en,cn)=>zh?cn:en;
 function render(){
+  breakdown();
   document.documentElement.lang=zh?'zh-CN':'en';
   const put=(key,en,cn)=>$(key).textContent=t(en,cn);
   put('lang','中文','English');

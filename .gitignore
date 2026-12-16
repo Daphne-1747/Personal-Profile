@@ -1,0 +1,11 @@
+*.csv
+*.xlsx
+*.ipynb
+*.docx
+*.pdf
+*.zip
+*.env
+.env*
+__pycache__/
+private/
+.DS_Store

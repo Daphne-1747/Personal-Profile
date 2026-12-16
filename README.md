@@ -7,7 +7,9 @@ I study how customers buy across categories and how financial models perform on 
 
 ## Music sales | Who should get a follow-up?
 
-[![Out of 15 high-spend customers, 8, 5 and 2 qualify for follow-up at gaps above 90, 168 and 270 days respectively.](music-sales/cover.svg)](music-sales/)
+**[Open the interactive dashboard · 打开交互看板](https://daphne-1747.github.io/Personal-Profile/)**
+
+[![Out of 15 high-spend customers, 8, 5 and 2 qualify for follow-up at gaps above 90, 168 and 270 days respectively.](music-sales/cover.svg)](https://daphne-1747.github.io/Personal-Profile/)
 
 Of 59 customers, **58 placed exactly seven orders**. Scoring purchase frequency would give almost everyone the same rank. I kept the order counts for context and grouped customers by spend and time since their last purchase.
 
@@ -24,4 +26,4 @@ Compared historical simulation, GARCH, quantile regression and neural networks a
 ---
 
 **中文导览**　[音乐零售与客户分层](music-sales/#中文) · [金融风险预测](https://github.com/Daphne-1747/BSSQ)  
-Open the downloaded HTML file to switch languages and compare follow-up rules. All calculations run locally.
+Switch between English and Chinese, compare follow-up rules and explore sales by year or category.

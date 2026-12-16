@@ -1,6 +1,6 @@
 # Music sales and customer retention
 
-[中文](#中文) · [SQL](analysis.sql) · [Python](analyze.py) · [Aggregate results](summary.json) · [Download dashboard](https://github.com/Daphne-1747/Personal-Profile/raw/main/index.html)
+[Open dashboard](https://daphne-1747.github.io/Personal-Profile/) · [中文](#中文) · [SQL](analysis.sql) · [Python](analyze.py) · [Aggregate results](summary.json) · [Download dashboard](https://github.com/Daphne-1747/Personal-Profile/raw/main/index.html)
 
 **Decision** — With limited outreach capacity, which previous high spenders merit a review, and which genre pairing deserves a test?
 
